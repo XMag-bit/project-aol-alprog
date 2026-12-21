@@ -21,7 +21,7 @@ Data utama disimpan dalam `struct Materi` yang berisi:
 - `id` — nomor identifikasi materi, dibuat otomatis (ID terbesar + 1)
 - `judul[100]` — judul materi
 - `topik[50]` — topik atau kategori materi
-- `isi[300] — isi lengkap materi
+- `isi[300]` — isi lengkap materi
 - `sumber[150]` — sumber referensi materi
 - `terakhirUpdate` — bertipe `struct Tanggal` (hari, bulan, tahun), ini adalah **struct di dalam struct**
 
