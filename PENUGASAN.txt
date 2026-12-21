@@ -1,0 +1,24 @@
+PENUGASAN ANGGOTA KELOMPOK - Learning Material Repository System
+=================================================================
+
+Nama Lengkap              NIM           File yang Dikerjakan
+------------------------- ------------- ----------------------------------
+Gavin Bryan Tirta         3002745681    materi.h, main.c
+Rifky Chandra Putra T.    3002786126    crud.c
+Dimas Surya Darma         3002855514    file.c
+Putri Lutfiana Devi       2702284842    search_sort.c
+
+Catatan:
+- README.md berisi dokumentasi lengkap (dikerjakan bersama)
+- Setiap anggota hanya perlu fokus pada file yang ditugaskan
+- Semua file harus digabung lalu di-compile bersama-sama
+
+=================================================================
+Cara compile (jalankan di folder yang sama):
+gcc -Wall -Wextra -std=c99 main.c crud.c file.c search_sort.c -o materi
+
+Cara jalankan:
+Windows : materi.exe
+Linux   : ./materi
+
+=================================================================
