@@ -1,87 +1,1000 @@
-#ifndef MATERI_H
-#define MATERI_H
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <time.h>
-
-#define MAKS_MATERI   100
-#define LEBAR_FRAME   100
-#define TINGGI_FRAME  35
-#define LEBAR_TERMINAL 120
-#define TINGGI_TERMINAL 40
-#define NAMA_FILE     "materi.txt"
-
-/* Margin supaya frame berada di tengah layar. Jika negatif, pakai 0. */
-#if LEBAR_TERMINAL >= LEBAR_FRAME
-    #define MARGIN_KIRI  ((LEBAR_TERMINAL - LEBAR_FRAME) / 2)
-#else
-    #define MARGIN_KIRI  0
-#endif
-
-#if TINGGI_TERMINAL >= TINGGI_FRAME
-    #define MARGIN_ATAS  ((TINGGI_TERMINAL - TINGGI_FRAME) / 2)
-#else
-    #define MARGIN_ATAS  0
-#endif
-
-struct Tanggal {
-    int hari;
-    int bulan;
-    int tahun;
-};
-
-struct Materi {
-    int id;
-    char judul[100];
-    char topik[50];
-    char isi[300];
-    char sumber[150];
-    struct Tanggal terakhirUpdate;
-};
-
-/* Array statis dan jumlah data terdefinisi di main.c. */
-extern struct Materi daftar[MAKS_MATERI];
-extern int jumlah;
-/* Penghitung sesi dan waktu mulai (didefinisikan di main.c) */
-extern int sesi_tambah, sesi_ubah, sesi_hapus;
-extern time_t g_mulai;
-
-/* main.c : tampilan frame dan input */
-void bersihkan_layar(void);
-void cetak_margin_atas(void);
-void cetak_garis(void);
-void cetak_baris_kiri(const char *teks);
-void cetak_baris_tengah(const char *teks);
-void cetak_baris_kosong(void);
-void baca_teks(char *teks, int ukuran);
-int baca_angka(int *nilai);
-int mengandung_pipe(const char *teks);
-char huruf_kecil(char c);
-int mengandung_ci(const char *teks, const char *kunci);
-int bandingkan_teks_ci(const char *a, const char *b);
-
-/* crud.c : data dan tanggal */
-void tambah_materi(struct Materi data[], int *jml);
-void lihat_semua(struct Materi data[], int jml);
-void lihat_detail(struct Materi data[], int jml);
-void ubah_materi(struct Materi data[], int jml);
-void hapus_materi(struct Materi data[], int *jml);
-void tanggal_hari_ini(struct Tanggal *tgl);
-int tanggal_valid(int hari, int bulan, int tahun);
-int lebih_dari_6_bulan(struct Tanggal tgl, struct Tanggal today);
-int id_terbesar(struct Materi data[], int jml);
-void format_tanggal(struct Tanggal tgl, char *buf, int ukuran);
-
-/* file.c : berkas */
-void muat_data(struct Materi data[], int *jml);
-void simpan_data(struct Materi data[], int jml);
-
-/* search_sort.c : pencarian, pengurutan, kedaluwarsa */
-void cari_materi(struct Materi data[], int jml);
-void urutkan_materi(struct Materi data[], int jml);
-void tandai_kedaluwarsa(struct Materi data[], int jml);
-int bandingkan_tanggal(struct Tanggal a, struct Tanggal b);
-
-#endif
+1|Panduan Internet of Things 1|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 1. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2023-11-16
+2|Desain Sistem Operasi 2|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 2. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2026-09-11
+3|Pengembangan Kecerdasan Buatan 3|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 3. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-04-19
+4|Materi Internet of Things 4|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 4. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2026-02-11
+5|Analisis Keamanan Siber 5|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 5. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2024-06-14
+6|Dasar Pemrograman 6|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 6. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-10-24
+7|Tutorial Jaringan Komputer 7|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 7. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-10-11
+8|Sistem Keamanan Siber 8|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 8. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-11-18
+9|Referensi Jaringan Komputer 9|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 9. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-08-04
+10|Pengenalan Sistem Operasi 10|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 10. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-03-13
+11|Pengembangan Pemrograman 11|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 11. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-04-23
+12|Analisis Pengembangan Mobile 12|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 12. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2024-02-20
+13|Tutorial Sistem Operasi 13|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 13. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-05-15
+14|Optimasi Manajemen Proyek TI 14|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 14. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-06-13
+15|Materi Etika Komputasi 15|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 15. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-01-31
+16|Desain Basis Data NoSQL 16|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 16. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2026-05-29
+17|Praktikum Basis Data 17|Basis Data|Materi pembelajaran tentang Basis Data nomor 17. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-10-30
+18|Materi Cloud Computing 18|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 18. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2024-09-21
+19|Pengenalan Internet of Things 19|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 19. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2025-01-25
+20|Pengembangan Struktur Data 20|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 20. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-07-26
+21|Analisis Kecerdasan Buatan 21|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 21. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-01-24
+22|Implementasi Pemrograman 22|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 22. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-08-01
+23|Implementasi Internet of Things 23|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 23. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-07-06
+24|Sistem Basis Data 24|Basis Data|Materi pembelajaran tentang Basis Data nomor 24. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-09-18
+25|Pengembangan Etika Komputasi 25|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 25. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-10-02
+26|Desain Keamanan Siber 26|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 26. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-01-18
+27|Referensi Internet of Things 27|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 27. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-10-13
+28|Praktikum Etika Komputasi 28|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 28. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-06-19
+29|Panduan Pemrograman Web 29|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 29. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-03-25
+30|Pengenalan Manajemen Proyek TI 30|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 30. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-10-26
+31|Desain Jaringan Komputer 31|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 31. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-06-19
+32|Pengembangan Manajemen Proyek TI 32|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 32. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-01-29
+33|Tutorial Sistem Operasi 33|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 33. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-11-10
+34|Tutorial Basis Data 34|Basis Data|Materi pembelajaran tentang Basis Data nomor 34. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-10-21
+35|Tutorial Keamanan Siber 35|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 35. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2026-05-15
+36|Praktikum Basis Data NoSQL 36|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 36. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-01-13
+37|Optimasi Basis Data 37|Basis Data|Materi pembelajaran tentang Basis Data nomor 37. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-08-28
+38|Desain Sistem Operasi 38|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 38. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-06-10
+39|Sistem Pemrograman 39|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 39. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-08-11
+40|Analisis Manajemen Proyek TI 40|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 40. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-11-23
+41|Evaluasi Pemrograman 41|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 41. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2023-01-05
+42|Evaluasi Basis Data NoSQL 42|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 42. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2022-09-02
+43|Implementasi Pemrograman Web 43|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 43. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2026-09-02
+44|Studi Pemrograman 44|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 44. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-11-23
+45|Materi Kecerdasan Buatan 45|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 45. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-04-21
+46|Praktikum Kecerdasan Buatan 46|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 46. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-07-20
+47|Pengenalan Sistem Operasi 47|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 47. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-01-26
+48|Evaluasi Pemrograman Web 48|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 48. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-01-05
+49|Evaluasi Basis Data 49|Basis Data|Materi pembelajaran tentang Basis Data nomor 49. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2024-10-04
+50|Desain Basis Data 50|Basis Data|Materi pembelajaran tentang Basis Data nomor 50. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-04-26
+51|Panduan Pemrograman Web 51|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 51. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-10-16
+52|Analisis Sistem Operasi 52|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 52. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-05-17
+53|Implementasi Jaringan Komputer 53|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 53. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2026-08-24
+54|Pengembangan Manajemen Proyek TI 54|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 54. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2025-07-05
+55|Materi Pemrograman 55|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 55. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2025-01-21
+56|Tutorial Algoritma 56|Algoritma|Materi pembelajaran tentang Algoritma nomor 56. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2025-08-17
+57|Analisis Etika Komputasi 57|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 57. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-07-12
+58|Pengenalan Keamanan Siber 58|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 58. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-09-15
+59|Praktikum Keamanan Siber 59|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 59. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-09-25
+60|Studi Keamanan Siber 60|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 60. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-04-02
+61|Materi Keamanan Siber 61|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 61. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-09-03
+62|Desain Basis Data NoSQL 62|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 62. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-12-04
+63|Analisis Struktur Data 63|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 63. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-06-01
+64|Sistem Manajemen Proyek TI 64|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 64. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2026-10-26
+65|Pengembangan Basis Data NoSQL 65|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 65. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-02-15
+66|Implementasi Pemrograman Web 66|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 66. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-06-25
+67|Pengembangan Kecerdasan Buatan 67|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 67. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-11-25
+68|Evaluasi Basis Data 68|Basis Data|Materi pembelajaran tentang Basis Data nomor 68. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2024-07-25
+69|Tutorial Struktur Data 69|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 69. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-04-25
+70|Pengenalan Basis Data 70|Basis Data|Materi pembelajaran tentang Basis Data nomor 70. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-06-21
+71|Desain Cloud Computing 71|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 71. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2026-05-07
+72|Pengenalan Basis Data NoSQL 72|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 72. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2025-11-08
+73|Optimasi Keamanan Siber 73|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 73. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-01-01
+74|Studi Etika Komputasi 74|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 74. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2025-01-11
+75|Tutorial Sistem Operasi 75|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 75. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-04-06
+76|Implementasi Jaringan Komputer 76|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 76. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-01-04
+77|Dasar Pengembangan Mobile 77|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 77. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-02-06
+78|Desain Struktur Data 78|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 78. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2026-02-17
+79|Referensi Kecerdasan Buatan 79|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 79. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-06-03
+80|Tutorial Keamanan Siber 80|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 80. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2023-08-03
+81|Desain Jaringan Komputer 81|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 81. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2024-04-01
+82|Dasar Pemrograman Web 82|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 82. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-02-01
+83|Dasar Algoritma 83|Algoritma|Materi pembelajaran tentang Algoritma nomor 83. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-08-20
+84|Implementasi Jaringan Komputer 84|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 84. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-05-25
+85|Tutorial Manajemen Proyek TI 85|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 85. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2026-11-24
+86|Referensi Etika Komputasi 86|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 86. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-01-23
+87|Pengembangan Algoritma 87|Algoritma|Materi pembelajaran tentang Algoritma nomor 87. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-04-23
+88|Analisis Pemrograman 88|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 88. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2023-10-31
+89|Studi Struktur Data 89|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 89. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-12-21
+90|Panduan Manajemen Proyek TI 90|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 90. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-10-10
+91|Dasar Pemrograman 91|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 91. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-03-02
+92|Pengenalan Sistem Operasi 92|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 92. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-04-06
+93|Desain Kecerdasan Buatan 93|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 93. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-12-13
+94|Evaluasi Kecerdasan Buatan 94|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 94. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-06-15
+95|Materi Keamanan Siber 95|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 95. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-12-01
+96|Praktikum Basis Data NoSQL 96|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 96. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-03-25
+97|Materi Pengembangan Mobile 97|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 97. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-06-18
+98|Studi Algoritma 98|Algoritma|Materi pembelajaran tentang Algoritma nomor 98. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-09-23
+99|Sistem Cloud Computing 99|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 99. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-09-20
+100|Panduan Struktur Data 100|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 100. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-06-19
+101|Pengenalan Struktur Data 101|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 101. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2025-03-20
+102|Pengembangan Cloud Computing 102|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 102. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2021-12-27
+103|Optimasi Pemrograman 103|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 103. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-04-17
+104|Implementasi Sistem Operasi 104|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 104. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-07-31
+105|Desain Keamanan Siber 105|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 105. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2024-05-16
+106|Sistem Cloud Computing 106|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 106. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-12-24
+107|Evaluasi Pengembangan Mobile 107|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 107. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2026-11-15
+108|Referensi Kecerdasan Buatan 108|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 108. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-10-04
+109|Evaluasi Basis Data 109|Basis Data|Materi pembelajaran tentang Basis Data nomor 109. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-10-27
+110|Sistem Basis Data NoSQL 110|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 110. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-07-15
+111|Materi Sistem Operasi 111|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 111. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-03-16
+112|Optimasi Manajemen Proyek TI 112|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 112. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-03-24
+113|Studi Cloud Computing 113|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 113. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2026-04-12
+114|Referensi Kecerdasan Buatan 114|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 114. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-08-15
+115|Pengenalan Pemrograman Web 115|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 115. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2024-04-11
+116|Praktikum Etika Komputasi 116|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 116. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-11-03
+117|Optimasi Basis Data NoSQL 117|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 117. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2022-12-13
+118|Desain Algoritma 118|Algoritma|Materi pembelajaran tentang Algoritma nomor 118. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-01-17
+119|Materi Manajemen Proyek TI 119|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 119. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-01-20
+120|Dasar Cloud Computing 120|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 120. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-03-05
+121|Panduan Algoritma 121|Algoritma|Materi pembelajaran tentang Algoritma nomor 121. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-04-27
+122|Tutorial Pengembangan Mobile 122|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 122. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-05-30
+123|Praktikum Cloud Computing 123|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 123. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-08-28
+124|Materi Algoritma 124|Algoritma|Materi pembelajaran tentang Algoritma nomor 124. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2025-07-20
+125|Dasar Keamanan Siber 125|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 125. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-12-02
+126|Sistem Pengembangan Mobile 126|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 126. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-05-31
+127|Evaluasi Pemrograman 127|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 127. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-10-05
+128|Optimasi Basis Data 128|Basis Data|Materi pembelajaran tentang Basis Data nomor 128. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-10-10
+129|Pengembangan Manajemen Proyek TI 129|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 129. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2024-07-13
+130|Dasar Basis Data 130|Basis Data|Materi pembelajaran tentang Basis Data nomor 130. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-08-07
+131|Dasar Algoritma 131|Algoritma|Materi pembelajaran tentang Algoritma nomor 131. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-07-29
+132|Pengembangan Keamanan Siber 132|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 132. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-12-24
+133|Dasar Keamanan Siber 133|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 133. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-08-27
+134|Materi Cloud Computing 134|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 134. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-12-19
+135|Evaluasi Internet of Things 135|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 135. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-12-28
+136|Dasar Kecerdasan Buatan 136|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 136. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2025-10-30
+137|Evaluasi Cloud Computing 137|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 137. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2021-12-22
+138|Implementasi Basis Data 138|Basis Data|Materi pembelajaran tentang Basis Data nomor 138. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-01-01
+139|Tutorial Keamanan Siber 139|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 139. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-05-21
+140|Evaluasi Keamanan Siber 140|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 140. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-06-18
+141|Praktikum Struktur Data 141|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 141. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-12-25
+142|Panduan Etika Komputasi 142|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 142. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-04-02
+143|Implementasi Internet of Things 143|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 143. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-11-01
+144|Implementasi Pemrograman 144|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 144. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-11-03
+145|Sistem Etika Komputasi 145|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 145. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-03-22
+146|Optimasi Algoritma 146|Algoritma|Materi pembelajaran tentang Algoritma nomor 146. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-02-12
+147|Pengenalan Pengembangan Mobile 147|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 147. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-05-09
+148|Studi Pemrograman Web 148|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 148. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-08-14
+149|Materi Basis Data NoSQL 149|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 149. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2026-09-01
+150|Optimasi Kecerdasan Buatan 150|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 150. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-11-08
+151|Materi Pemrograman 151|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 151. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-08-16
+152|Optimasi Keamanan Siber 152|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 152. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-02-27
+153|Referensi Pemrograman 153|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 153. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-06-12
+154|Praktikum Pemrograman 154|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 154. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-08-24
+155|Sistem Algoritma 155|Algoritma|Materi pembelajaran tentang Algoritma nomor 155. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-05-20
+156|Studi Internet of Things 156|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 156. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-07-24
+157|Dasar Algoritma 157|Algoritma|Materi pembelajaran tentang Algoritma nomor 157. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2026-09-20
+158|Sistem Struktur Data 158|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 158. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-01-08
+159|Analisis Kecerdasan Buatan 159|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 159. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-11-23
+160|Pengenalan Basis Data 160|Basis Data|Materi pembelajaran tentang Basis Data nomor 160. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-07-10
+161|Evaluasi Etika Komputasi 161|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 161. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2026-07-15
+162|Analisis Sistem Operasi 162|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 162. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-05-05
+163|Tutorial Manajemen Proyek TI 163|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 163. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-12-02
+164|Tutorial Basis Data 164|Basis Data|Materi pembelajaran tentang Basis Data nomor 164. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2026-05-08
+165|Praktikum Algoritma 165|Algoritma|Materi pembelajaran tentang Algoritma nomor 165. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-07-22
+166|Sistem Jaringan Komputer 166|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 166. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2026-04-27
+167|Referensi Keamanan Siber 167|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 167. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-11-06
+168|Tutorial Basis Data 168|Basis Data|Materi pembelajaran tentang Basis Data nomor 168. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2026-03-09
+169|Optimasi Etika Komputasi 169|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 169. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-02-09
+170|Implementasi Manajemen Proyek TI 170|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 170. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-05-07
+171|Pengenalan Struktur Data 171|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 171. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-03-27
+172|Pengenalan Sistem Operasi 172|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 172. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-12-12
+173|Sistem Basis Data 173|Basis Data|Materi pembelajaran tentang Basis Data nomor 173. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-10-25
+174|Desain Kecerdasan Buatan 174|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 174. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-03-30
+175|Pengenalan Basis Data 175|Basis Data|Materi pembelajaran tentang Basis Data nomor 175. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-01-25
+176|Materi Pemrograman 176|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 176. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-02-09
+177|Pengenalan Pemrograman Web 177|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 177. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-05-03
+178|Evaluasi Keamanan Siber 178|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 178. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-04-22
+179|Materi Algoritma 179|Algoritma|Materi pembelajaran tentang Algoritma nomor 179. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-12-12
+180|Implementasi Pemrograman 180|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 180. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-02-08
+181|Implementasi Pemrograman 181|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 181. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-10-01
+182|Evaluasi Cloud Computing 182|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 182. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-10-24
+183|Dasar Cloud Computing 183|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 183. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-10-03
+184|Dasar Pemrograman Web 184|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 184. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-06-19
+185|Analisis Basis Data 185|Basis Data|Materi pembelajaran tentang Basis Data nomor 185. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2025-06-13
+186|Evaluasi Cloud Computing 186|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 186. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-11-30
+187|Dasar Etika Komputasi 187|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 187. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-01-25
+188|Pengembangan Internet of Things 188|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 188. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-12-30
+189|Studi Struktur Data 189|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 189. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2024-10-10
+190|Pengenalan Struktur Data 190|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 190. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-11-21
+191|Panduan Manajemen Proyek TI 191|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 191. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-07-25
+192|Panduan Pengembangan Mobile 192|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 192. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-01-21
+193|Pengembangan Pemrograman 193|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 193. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2022-03-20
+194|Dasar Jaringan Komputer 194|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 194. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2024-01-31
+195|Pengembangan Pemrograman Web 195|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 195. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2026-02-24
+196|Dasar Kecerdasan Buatan 196|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 196. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-02-11
+197|Tutorial Jaringan Komputer 197|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 197. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-10-21
+198|Evaluasi Cloud Computing 198|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 198. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2022-03-28
+199|Dasar Pemrograman Web 199|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 199. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-03-23
+200|Materi Cloud Computing 200|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 200. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2022-08-21
+201|Optimasi Basis Data 201|Basis Data|Materi pembelajaran tentang Basis Data nomor 201. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-07-13
+202|Praktikum Struktur Data 202|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 202. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-12-07
+203|Studi Algoritma 203|Algoritma|Materi pembelajaran tentang Algoritma nomor 203. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-06-14
+204|Desain Sistem Operasi 204|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 204. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-04-24
+205|Evaluasi Pemrograman Web 205|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 205. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2026-04-03
+206|Implementasi Pemrograman 206|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 206. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-01-14
+207|Pengenalan Cloud Computing 207|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 207. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-10-09
+208|Referensi Struktur Data 208|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 208. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-01-07
+209|Optimasi Sistem Operasi 209|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 209. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-10-02
+210|Tutorial Pemrograman Web 210|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 210. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-03-13
+211|Implementasi Struktur Data 211|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 211. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2025-01-22
+212|Pengenalan Manajemen Proyek TI 212|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 212. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2025-09-07
+213|Materi Cloud Computing 213|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 213. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2024-02-03
+214|Optimasi Kecerdasan Buatan 214|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 214. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2026-08-15
+215|Pengembangan Internet of Things 215|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 215. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-07-11
+216|Optimasi Sistem Operasi 216|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 216. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2026-09-20
+217|Pengenalan Struktur Data 217|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 217. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-02-22
+218|Optimasi Struktur Data 218|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 218. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2026-03-03
+219|Desain Internet of Things 219|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 219. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-03-21
+220|Tutorial Sistem Operasi 220|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 220. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2021-12-25
+221|Referensi Pengembangan Mobile 221|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 221. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2026-02-17
+222|Implementasi Pemrograman Web 222|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 222. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-04-16
+223|Pengenalan Basis Data NoSQL 223|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 223. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-07-08
+224|Dasar Internet of Things 224|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 224. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-03-06
+225|Sistem Pemrograman 225|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 225. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-10-17
+226|Dasar Basis Data 226|Basis Data|Materi pembelajaran tentang Basis Data nomor 226. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-05-30
+227|Tutorial Struktur Data 227|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 227. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2026-05-21
+228|Desain Internet of Things 228|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 228. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2022-03-16
+229|Implementasi Pemrograman 229|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 229. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2023-11-26
+230|Panduan Jaringan Komputer 230|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 230. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2023-01-06
+231|Praktikum Kecerdasan Buatan 231|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 231. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-06-27
+232|Evaluasi Struktur Data 232|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 232. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-06-21
+233|Analisis Pengembangan Mobile 233|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 233. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-03-01
+234|Analisis Keamanan Siber 234|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 234. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2025-12-09
+235|Referensi Keamanan Siber 235|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 235. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-05-25
+236|Evaluasi Cloud Computing 236|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 236. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-01-26
+237|Sistem Basis Data NoSQL 237|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 237. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-05-13
+238|Referensi Sistem Operasi 238|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 238. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-08-05
+239|Praktikum Algoritma 239|Algoritma|Materi pembelajaran tentang Algoritma nomor 239. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-04-08
+240|Implementasi Internet of Things 240|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 240. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-01-29
+241|Referensi Cloud Computing 241|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 241. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2025-12-10
+242|Evaluasi Basis Data 242|Basis Data|Materi pembelajaran tentang Basis Data nomor 242. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-06-09
+243|Optimasi Kecerdasan Buatan 243|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 243. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-11-14
+244|Sistem Cloud Computing 244|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 244. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2025-12-26
+245|Evaluasi Sistem Operasi 245|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 245. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-06-13
+246|Pengembangan Basis Data 246|Basis Data|Materi pembelajaran tentang Basis Data nomor 246. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-11-11
+247|Materi Basis Data 247|Basis Data|Materi pembelajaran tentang Basis Data nomor 247. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2023-02-11
+248|Pengembangan Basis Data NoSQL 248|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 248. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-11-16
+249|Implementasi Pengembangan Mobile 249|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 249. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-08-25
+250|Implementasi Manajemen Proyek TI 250|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 250. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2022-08-13
+251|Optimasi Internet of Things 251|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 251. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2026-12-10
+252|Analisis Etika Komputasi 252|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 252. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2026-11-23
+253|Optimasi Basis Data 253|Basis Data|Materi pembelajaran tentang Basis Data nomor 253. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-07-15
+254|Implementasi Algoritma 254|Algoritma|Materi pembelajaran tentang Algoritma nomor 254. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-07-08
+255|Sistem Pengembangan Mobile 255|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 255. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-11-08
+256|Implementasi Cloud Computing 256|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 256. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2026-10-05
+257|Dasar Struktur Data 257|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 257. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2026-11-19
+258|Desain Jaringan Komputer 258|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 258. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-05-25
+259|Panduan Pemrograman Web 259|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 259. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-05-19
+260|Desain Pemrograman 260|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 260. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-06-08
+261|Dasar Struktur Data 261|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 261. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-12-14
+262|Studi Keamanan Siber 262|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 262. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-06-17
+263|Tutorial Manajemen Proyek TI 263|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 263. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-05-23
+264|Studi Kecerdasan Buatan 264|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 264. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2024-06-20
+265|Praktikum Basis Data 265|Basis Data|Materi pembelajaran tentang Basis Data nomor 265. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-04-07
+266|Implementasi Pengembangan Mobile 266|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 266. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-10-11
+267|Optimasi Manajemen Proyek TI 267|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 267. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-04-30
+268|Evaluasi Algoritma 268|Algoritma|Materi pembelajaran tentang Algoritma nomor 268. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-04-15
+269|Dasar Pemrograman 269|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 269. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2023-06-19
+270|Evaluasi Basis Data 270|Basis Data|Materi pembelajaran tentang Basis Data nomor 270. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2022-08-16
+271|Referensi Kecerdasan Buatan 271|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 271. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2023-04-20
+272|Referensi Pemrograman 272|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 272. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-10-19
+273|Studi Cloud Computing 273|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 273. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-12-23
+274|Dasar Sistem Operasi 274|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 274. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2026-09-21
+275|Implementasi Pengembangan Mobile 275|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 275. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-01-27
+276|Praktikum Pemrograman 276|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 276. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2024-05-28
+277|Tutorial Jaringan Komputer 277|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 277. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-09-08
+278|Studi Etika Komputasi 278|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 278. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-02-27
+279|Praktikum Keamanan Siber 279|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 279. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-03-29
+280|Desain Etika Komputasi 280|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 280. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-04-09
+281|Desain Pengembangan Mobile 281|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 281. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-10-20
+282|Optimasi Pemrograman Web 282|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 282. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-01-09
+283|Materi Basis Data 283|Basis Data|Materi pembelajaran tentang Basis Data nomor 283. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2026-11-27
+284|Studi Pengembangan Mobile 284|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 284. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2023-02-28
+285|Materi Pemrograman Web 285|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 285. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-09-22
+286|Praktikum Jaringan Komputer 286|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 286. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2025-02-09
+287|Analisis Manajemen Proyek TI 287|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 287. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-02-22
+288|Evaluasi Manajemen Proyek TI 288|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 288. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-06-30
+289|Referensi Pemrograman 289|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 289. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-05-20
+290|Optimasi Algoritma 290|Algoritma|Materi pembelajaran tentang Algoritma nomor 290. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-01-13
+291|Tutorial Pengembangan Mobile 291|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 291. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-05-15
+292|Materi Jaringan Komputer 292|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 292. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2023-10-31
+293|Sistem Manajemen Proyek TI 293|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 293. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-09-09
+294|Dasar Pemrograman Web 294|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 294. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-12-20
+295|Praktikum Struktur Data 295|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 295. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-04-21
+296|Pengenalan Keamanan Siber 296|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 296. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2025-06-19
+297|Evaluasi Pemrograman 297|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 297. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2025-07-29
+298|Referensi Struktur Data 298|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 298. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-09-15
+299|Pengembangan Basis Data NoSQL 299|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 299. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-12-17
+300|Analisis Sistem Operasi 300|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 300. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-06-04
+301|Pengenalan Basis Data 301|Basis Data|Materi pembelajaran tentang Basis Data nomor 301. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-06-06
+302|Materi Etika Komputasi 302|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 302. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2025-04-24
+303|Tutorial Keamanan Siber 303|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 303. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2026-11-01
+304|Sistem Algoritma 304|Algoritma|Materi pembelajaran tentang Algoritma nomor 304. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-11-13
+305|Pengenalan Sistem Operasi 305|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 305. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-02-22
+306|Pengembangan Cloud Computing 306|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 306. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-11-27
+307|Referensi Pemrograman Web 307|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 307. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-07-01
+308|Optimasi Cloud Computing 308|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 308. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2023-04-26
+309|Praktikum Cloud Computing 309|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 309. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-11-15
+310|Implementasi Cloud Computing 310|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 310. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-11-30
+311|Sistem Basis Data 311|Basis Data|Materi pembelajaran tentang Basis Data nomor 311. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2024-03-27
+312|Dasar Basis Data NoSQL 312|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 312. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2026-03-31
+313|Materi Sistem Operasi 313|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 313. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-11-14
+314|Pengembangan Pemrograman 314|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 314. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-08-11
+315|Pengenalan Cloud Computing 315|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 315. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-10-28
+316|Praktikum Etika Komputasi 316|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 316. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-01-08
+317|Pengembangan Pemrograman 317|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 317. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-08-09
+318|Panduan Algoritma 318|Algoritma|Materi pembelajaran tentang Algoritma nomor 318. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2022-07-01
+319|Tutorial Cloud Computing 319|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 319. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2026-03-03
+320|Desain Internet of Things 320|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 320. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-12-29
+321|Panduan Etika Komputasi 321|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 321. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-06-25
+322|Referensi Pengembangan Mobile 322|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 322. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-11-27
+323|Panduan Algoritma 323|Algoritma|Materi pembelajaran tentang Algoritma nomor 323. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-09-26
+324|Analisis Basis Data 324|Basis Data|Materi pembelajaran tentang Basis Data nomor 324. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-12-07
+325|Implementasi Pengembangan Mobile 325|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 325. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-03-13
+326|Materi Kecerdasan Buatan 326|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 326. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-07-30
+327|Dasar Keamanan Siber 327|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 327. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-04-07
+328|Implementasi Etika Komputasi 328|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 328. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-08-05
+329|Sistem Keamanan Siber 329|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 329. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-06-01
+330|Panduan Pemrograman 330|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 330. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-09-26
+331|Referensi Basis Data NoSQL 331|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 331. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-02-28
+332|Panduan Basis Data 332|Basis Data|Materi pembelajaran tentang Basis Data nomor 332. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-08-11
+333|Optimasi Internet of Things 333|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 333. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-05-31
+334|Tutorial Cloud Computing 334|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 334. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2026-05-17
+335|Desain Sistem Operasi 335|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 335. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2023-04-21
+336|Implementasi Basis Data 336|Basis Data|Materi pembelajaran tentang Basis Data nomor 336. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2023-07-29
+337|Analisis Jaringan Komputer 337|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 337. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-10-23
+338|Materi Internet of Things 338|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 338. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2024-05-26
+339|Materi Kecerdasan Buatan 339|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 339. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2026-04-15
+340|Praktikum Cloud Computing 340|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 340. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-05-19
+341|Desain Jaringan Komputer 341|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 341. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-11-17
+342|Optimasi Etika Komputasi 342|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 342. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2024-10-06
+343|Pengenalan Internet of Things 343|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 343. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2026-03-17
+344|Pengenalan Jaringan Komputer 344|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 344. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-08-29
+345|Evaluasi Kecerdasan Buatan 345|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 345. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2024-07-21
+346|Praktikum Basis Data 346|Basis Data|Materi pembelajaran tentang Basis Data nomor 346. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-11-07
+347|Evaluasi Manajemen Proyek TI 347|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 347. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-08-16
+348|Pengembangan Pengembangan Mobile 348|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 348. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2023-01-06
+349|Analisis Jaringan Komputer 349|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 349. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2024-03-23
+350|Pengembangan Kecerdasan Buatan 350|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 350. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-12-01
+351|Dasar Keamanan Siber 351|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 351. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-02-03
+352|Pengembangan Keamanan Siber 352|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 352. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-04-25
+353|Dasar Jaringan Komputer 353|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 353. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-08-12
+354|Praktikum Algoritma 354|Algoritma|Materi pembelajaran tentang Algoritma nomor 354. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2025-04-12
+355|Praktikum Keamanan Siber 355|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 355. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-06-09
+356|Studi Etika Komputasi 356|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 356. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-02-10
+357|Implementasi Pengembangan Mobile 357|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 357. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-12-04
+358|Sistem Basis Data NoSQL 358|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 358. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-12-22
+359|Materi Basis Data 359|Basis Data|Materi pembelajaran tentang Basis Data nomor 359. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-06-26
+360|Referensi Pemrograman Web 360|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 360. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-12-20
+361|Praktikum Jaringan Komputer 361|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 361. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-09-29
+362|Desain Internet of Things 362|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 362. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-09-03
+363|Dasar Basis Data NoSQL 363|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 363. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-04-28
+364|Pengenalan Pemrograman 364|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 364. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2022-05-07
+365|Implementasi Algoritma 365|Algoritma|Materi pembelajaran tentang Algoritma nomor 365. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-04-12
+366|Dasar Jaringan Komputer 366|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 366. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-08-07
+367|Evaluasi Manajemen Proyek TI 367|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 367. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-08-30
+368|Materi Basis Data NoSQL 368|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 368. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-08-01
+369|Praktikum Pemrograman 369|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 369. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2026-05-26
+370|Praktikum Sistem Operasi 370|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 370. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-03-04
+371|Sistem Etika Komputasi 371|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 371. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2026-04-25
+372|Pengenalan Basis Data NoSQL 372|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 372. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-03-16
+373|Tutorial Manajemen Proyek TI 373|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 373. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-12-19
+374|Praktikum Manajemen Proyek TI 374|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 374. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-07-15
+375|Tutorial Sistem Operasi 375|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 375. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-01-07
+376|Optimasi Kecerdasan Buatan 376|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 376. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-10-11
+377|Praktikum Sistem Operasi 377|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 377. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-01-24
+378|Materi Basis Data NoSQL 378|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 378. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-11-17
+379|Analisis Jaringan Komputer 379|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 379. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-01-03
+380|Tutorial Pengembangan Mobile 380|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 380. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2024-07-08
+381|Implementasi Manajemen Proyek TI 381|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 381. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-12-10
+382|Pengenalan Pengembangan Mobile 382|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 382. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-05-04
+383|Pengembangan Sistem Operasi 383|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 383. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2024-04-10
+384|Pengembangan Cloud Computing 384|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 384. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-09-26
+385|Studi Etika Komputasi 385|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 385. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-06-14
+386|Pengenalan Basis Data 386|Basis Data|Materi pembelajaran tentang Basis Data nomor 386. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-12-23
+387|Optimasi Struktur Data 387|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 387. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2022-05-10
+388|Optimasi Basis Data 388|Basis Data|Materi pembelajaran tentang Basis Data nomor 388. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-03-09
+389|Analisis Struktur Data 389|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 389. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-06-20
+390|Materi Kecerdasan Buatan 390|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 390. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-09-26
+391|Referensi Etika Komputasi 391|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 391. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-07-28
+392|Panduan Sistem Operasi 392|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 392. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-10-31
+393|Evaluasi Keamanan Siber 393|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 393. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-07-26
+394|Praktikum Kecerdasan Buatan 394|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 394. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-12-04
+395|Panduan Manajemen Proyek TI 395|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 395. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-03-21
+396|Dasar Pengembangan Mobile 396|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 396. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-10-11
+397|Referensi Algoritma 397|Algoritma|Materi pembelajaran tentang Algoritma nomor 397. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2025-04-20
+398|Dasar Cloud Computing 398|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 398. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-05-11
+399|Desain Internet of Things 399|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 399. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-12-20
+400|Implementasi Jaringan Komputer 400|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 400. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-04-21
+401|Materi Jaringan Komputer 401|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 401. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-05-22
+402|Studi Basis Data NoSQL 402|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 402. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-09-29
+403|Evaluasi Basis Data 403|Basis Data|Materi pembelajaran tentang Basis Data nomor 403. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-02-03
+404|Sistem Etika Komputasi 404|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 404. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2026-08-18
+405|Studi Etika Komputasi 405|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 405. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-05-09
+406|Evaluasi Struktur Data 406|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 406. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2022-04-19
+407|Dasar Pemrograman Web 407|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 407. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-05-26
+408|Pengenalan Pemrograman 408|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 408. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-01-01
+409|Evaluasi Manajemen Proyek TI 409|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 409. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-04-21
+410|Implementasi Internet of Things 410|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 410. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-10-01
+411|Tutorial Algoritma 411|Algoritma|Materi pembelajaran tentang Algoritma nomor 411. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-01-23
+412|Studi Pemrograman 412|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 412. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2026-01-03
+413|Dasar Pengembangan Mobile 413|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 413. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-02-12
+414|Pengembangan Etika Komputasi 414|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 414. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-09-07
+415|Panduan Pemrograman Web 415|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 415. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2026-05-22
+416|Pengembangan Pemrograman Web 416|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 416. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2026-05-13
+417|Evaluasi Etika Komputasi 417|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 417. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2025-07-01
+418|Tutorial Pemrograman Web 418|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 418. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2026-10-30
+419|Tutorial Jaringan Komputer 419|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 419. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-06-24
+420|Analisis Basis Data 420|Basis Data|Materi pembelajaran tentang Basis Data nomor 420. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2026-03-19
+421|Referensi Keamanan Siber 421|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 421. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-05-21
+422|Implementasi Algoritma 422|Algoritma|Materi pembelajaran tentang Algoritma nomor 422. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-11-27
+423|Implementasi Struktur Data 423|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 423. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2025-05-09
+424|Praktikum Basis Data NoSQL 424|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 424. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2026-03-31
+425|Sistem Basis Data NoSQL 425|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 425. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-08-09
+426|Materi Basis Data 426|Basis Data|Materi pembelajaran tentang Basis Data nomor 426. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2022-09-24
+427|Evaluasi Basis Data 427|Basis Data|Materi pembelajaran tentang Basis Data nomor 427. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-12-09
+428|Implementasi Manajemen Proyek TI 428|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 428. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-01-22
+429|Desain Basis Data 429|Basis Data|Materi pembelajaran tentang Basis Data nomor 429. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-08-29
+430|Panduan Jaringan Komputer 430|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 430. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2026-01-19
+431|Referensi Basis Data NoSQL 431|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 431. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-02-19
+432|Sistem Kecerdasan Buatan 432|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 432. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2026-04-03
+433|Evaluasi Pemrograman 433|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 433. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-07-20
+434|Implementasi Sistem Operasi 434|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 434. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-07-17
+435|Studi Keamanan Siber 435|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 435. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-08-28
+436|Pengenalan Internet of Things 436|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 436. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-04-21
+437|Referensi Manajemen Proyek TI 437|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 437. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2026-09-11
+438|Evaluasi Keamanan Siber 438|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 438. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2025-05-23
+439|Materi Pemrograman Web 439|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 439. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2025-12-19
+440|Panduan Basis Data NoSQL 440|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 440. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2024-12-10
+441|Studi Pemrograman 441|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 441. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-02-09
+442|Sistem Basis Data NoSQL 442|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 442. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-09-12
+443|Pengenalan Struktur Data 443|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 443. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-06-06
+444|Implementasi Pemrograman 444|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 444. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-11-09
+445|Praktikum Kecerdasan Buatan 445|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 445. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-12-26
+446|Optimasi Algoritma 446|Algoritma|Materi pembelajaran tentang Algoritma nomor 446. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-05-29
+447|Pengenalan Etika Komputasi 447|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 447. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2025-01-02
+448|Materi Jaringan Komputer 448|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 448. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-06-09
+449|Studi Pemrograman Web 449|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 449. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2026-05-11
+450|Dasar Cloud Computing 450|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 450. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-06-19
+451|Studi Kecerdasan Buatan 451|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 451. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2022-01-29
+452|Sistem Internet of Things 452|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 452. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2026-12-13
+453|Panduan Sistem Operasi 453|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 453. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2026-08-11
+454|Tutorial Internet of Things 454|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 454. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2023-07-15
+455|Desain Basis Data 455|Basis Data|Materi pembelajaran tentang Basis Data nomor 455. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2026-01-03
+456|Materi Struktur Data 456|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 456. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-02-01
+457|Dasar Basis Data 457|Basis Data|Materi pembelajaran tentang Basis Data nomor 457. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-09-12
+458|Materi Sistem Operasi 458|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 458. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-10-10
+459|Pengenalan Internet of Things 459|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 459. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-10-10
+460|Studi Struktur Data 460|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 460. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-10-29
+461|Referensi Pemrograman Web 461|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 461. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2026-08-17
+462|Tutorial Algoritma 462|Algoritma|Materi pembelajaran tentang Algoritma nomor 462. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2026-01-17
+463|Sistem Pemrograman 463|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 463. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-07-07
+464|Materi Pemrograman Web 464|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 464. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2026-04-24
+465|Evaluasi Algoritma 465|Algoritma|Materi pembelajaran tentang Algoritma nomor 465. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-10-08
+466|Implementasi Cloud Computing 466|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 466. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2026-04-15
+467|Dasar Etika Komputasi 467|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 467. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-02-06
+468|Evaluasi Cloud Computing 468|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 468. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2026-09-14
+469|Sistem Basis Data NoSQL 469|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 469. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-10-30
+470|Pengenalan Jaringan Komputer 470|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 470. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-07-10
+471|Panduan Pengembangan Mobile 471|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 471. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-04-07
+472|Praktikum Pemrograman Web 472|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 472. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2026-06-20
+473|Pengembangan Struktur Data 473|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 473. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2023-03-09
+474|Evaluasi Basis Data NoSQL 474|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 474. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-09-25
+475|Evaluasi Jaringan Komputer 475|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 475. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-12-26
+476|Implementasi Keamanan Siber 476|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 476. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-01-28
+477|Pengembangan Sistem Operasi 477|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 477. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-10-13
+478|Optimasi Sistem Operasi 478|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 478. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-10-31
+479|Implementasi Pemrograman Web 479|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 479. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-07-01
+480|Panduan Pemrograman Web 480|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 480. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2024-10-21
+481|Referensi Cloud Computing 481|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 481. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-10-01
+482|Pengenalan Basis Data NoSQL 482|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 482. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-05-15
+483|Tutorial Kecerdasan Buatan 483|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 483. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-02-02
+484|Sistem Kecerdasan Buatan 484|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 484. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-02-05
+485|Referensi Pengembangan Mobile 485|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 485. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2025-02-15
+486|Studi Manajemen Proyek TI 486|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 486. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2023-10-15
+487|Studi Pengembangan Mobile 487|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 487. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2025-04-13
+488|Evaluasi Algoritma 488|Algoritma|Materi pembelajaran tentang Algoritma nomor 488. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-04-24
+489|Referensi Jaringan Komputer 489|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 489. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-07-05
+490|Optimasi Basis Data 490|Basis Data|Materi pembelajaran tentang Basis Data nomor 490. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-01-03
+491|Analisis Internet of Things 491|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 491. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-01-27
+492|Optimasi Manajemen Proyek TI 492|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 492. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-03-12
+493|Desain Sistem Operasi 493|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 493. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2025-09-10
+494|Dasar Algoritma 494|Algoritma|Materi pembelajaran tentang Algoritma nomor 494. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-12-08
+495|Tutorial Struktur Data 495|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 495. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-10-26
+496|Praktikum Basis Data NoSQL 496|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 496. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2025-06-25
+497|Optimasi Jaringan Komputer 497|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 497. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-09-29
+498|Sistem Pemrograman Web 498|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 498. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-09-09
+499|Praktikum Basis Data NoSQL 499|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 499. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2024-01-05
+500|Materi Basis Data 500|Basis Data|Materi pembelajaran tentang Basis Data nomor 500. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2026-12-21
+501|Desain Pemrograman Web 501|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 501. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-02-01
+502|Pengembangan Basis Data 502|Basis Data|Materi pembelajaran tentang Basis Data nomor 502. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-04-12
+503|Studi Basis Data 503|Basis Data|Materi pembelajaran tentang Basis Data nomor 503. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-07-04
+504|Evaluasi Jaringan Komputer 504|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 504. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-06-29
+505|Desain Kecerdasan Buatan 505|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 505. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-12-06
+506|Evaluasi Internet of Things 506|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 506. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-02-12
+507|Materi Kecerdasan Buatan 507|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 507. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-09-14
+508|Implementasi Pemrograman Web 508|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 508. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2026-06-10
+509|Praktikum Keamanan Siber 509|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 509. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-01-06
+510|Materi Basis Data NoSQL 510|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 510. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-09-19
+511|Desain Keamanan Siber 511|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 511. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2023-03-10
+512|Pengenalan Jaringan Komputer 512|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 512. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2023-07-17
+513|Tutorial Basis Data NoSQL 513|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 513. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-12-07
+514|Dasar Struktur Data 514|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 514. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-06-20
+515|Pengembangan Pemrograman Web 515|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 515. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2023-04-20
+516|Materi Algoritma 516|Algoritma|Materi pembelajaran tentang Algoritma nomor 516. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2023-09-11
+517|Praktikum Basis Data NoSQL 517|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 517. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-06-05
+518|Optimasi Basis Data 518|Basis Data|Materi pembelajaran tentang Basis Data nomor 518. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-09-06
+519|Sistem Pengembangan Mobile 519|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 519. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2025-07-23
+520|Tutorial Algoritma 520|Algoritma|Materi pembelajaran tentang Algoritma nomor 520. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2024-03-12
+521|Sistem Keamanan Siber 521|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 521. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-10-15
+522|Tutorial Cloud Computing 522|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 522. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2022-09-10
+523|Pengenalan Jaringan Komputer 523|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 523. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-07-09
+524|Evaluasi Cloud Computing 524|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 524. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-04-04
+525|Studi Sistem Operasi 525|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 525. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-12-27
+526|Desain Pengembangan Mobile 526|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 526. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-05-03
+527|Praktikum Algoritma 527|Algoritma|Materi pembelajaran tentang Algoritma nomor 527. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-08-29
+528|Desain Pengembangan Mobile 528|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 528. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2022-10-27
+529|Praktikum Cloud Computing 529|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 529. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2025-11-21
+530|Sistem Pemrograman 530|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 530. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2026-11-01
+531|Optimasi Pengembangan Mobile 531|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 531. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-05-14
+532|Panduan Sistem Operasi 532|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 532. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-07-24
+533|Dasar Pengembangan Mobile 533|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 533. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-01-10
+534|Analisis Jaringan Komputer 534|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 534. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-02-06
+535|Tutorial Algoritma 535|Algoritma|Materi pembelajaran tentang Algoritma nomor 535. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-12-19
+536|Pengembangan Sistem Operasi 536|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 536. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2025-07-21
+537|Optimasi Algoritma 537|Algoritma|Materi pembelajaran tentang Algoritma nomor 537. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-12-22
+538|Dasar Pemrograman 538|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 538. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-08-04
+539|Dasar Etika Komputasi 539|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 539. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2023-09-23
+540|Implementasi Pengembangan Mobile 540|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 540. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-01-31
+541|Studi Etika Komputasi 541|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 541. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-01-26
+542|Pengembangan Keamanan Siber 542|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 542. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2025-10-20
+543|Analisis Struktur Data 543|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 543. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-12-01
+544|Pengenalan Jaringan Komputer 544|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 544. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-03-05
+545|Studi Algoritma 545|Algoritma|Materi pembelajaran tentang Algoritma nomor 545. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-08-18
+546|Referensi Manajemen Proyek TI 546|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 546. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2026-04-09
+547|Implementasi Basis Data 547|Basis Data|Materi pembelajaran tentang Basis Data nomor 547. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2026-09-29
+548|Sistem Manajemen Proyek TI 548|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 548. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2026-03-10
+549|Sistem Struktur Data 549|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 549. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-02-04
+550|Analisis Algoritma 550|Algoritma|Materi pembelajaran tentang Algoritma nomor 550. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-06-13
+551|Optimasi Pengembangan Mobile 551|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 551. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-10-04
+552|Referensi Basis Data 552|Basis Data|Materi pembelajaran tentang Basis Data nomor 552. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-04-03
+553|Referensi Algoritma 553|Algoritma|Materi pembelajaran tentang Algoritma nomor 553. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2026-03-30
+554|Desain Keamanan Siber 554|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 554. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2023-09-17
+555|Dasar Pengembangan Mobile 555|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 555. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-01-24
+556|Desain Cloud Computing 556|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 556. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2022-01-13
+557|Dasar Algoritma 557|Algoritma|Materi pembelajaran tentang Algoritma nomor 557. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-01-10
+558|Implementasi Keamanan Siber 558|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 558. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-07-30
+559|Referensi Etika Komputasi 559|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 559. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-01-01
+560|Materi Keamanan Siber 560|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 560. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-05-26
+561|Dasar Struktur Data 561|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 561. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-09-02
+562|Referensi Struktur Data 562|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 562. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-02-28
+563|Implementasi Kecerdasan Buatan 563|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 563. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-09-30
+564|Dasar Etika Komputasi 564|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 564. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-11-04
+565|Dasar Kecerdasan Buatan 565|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 565. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2026-11-03
+566|Pengenalan Jaringan Komputer 566|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 566. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-01-16
+567|Materi Jaringan Komputer 567|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 567. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2024-03-20
+568|Referensi Pengembangan Mobile 568|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 568. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2026-08-21
+569|Dasar Pemrograman Web 569|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 569. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-04-22
+570|Pengembangan Pemrograman Web 570|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 570. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2022-05-31
+571|Referensi Struktur Data 571|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 571. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2026-03-20
+572|Desain Pemrograman Web 572|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 572. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2023-10-20
+573|Tutorial Keamanan Siber 573|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 573. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-09-17
+574|Optimasi Keamanan Siber 574|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 574. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-11-02
+575|Dasar Jaringan Komputer 575|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 575. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-12-03
+576|Dasar Struktur Data 576|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 576. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2023-10-08
+577|Implementasi Etika Komputasi 577|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 577. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-03-23
+578|Dasar Etika Komputasi 578|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 578. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-09-15
+579|Pengembangan Pemrograman 579|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 579. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-09-03
+580|Implementasi Pengembangan Mobile 580|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 580. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-07-05
+581|Optimasi Basis Data NoSQL 581|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 581. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-12-01
+582|Studi Pemrograman 582|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 582. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-09-15
+583|Pengembangan Internet of Things 583|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 583. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2026-10-19
+584|Panduan Jaringan Komputer 584|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 584. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2024-04-19
+585|Tutorial Kecerdasan Buatan 585|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 585. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-01-02
+586|Pengembangan Etika Komputasi 586|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 586. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-01-21
+587|Materi Manajemen Proyek TI 587|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 587. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2022-09-04
+588|Praktikum Internet of Things 588|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 588. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-07-06
+589|Pengembangan Etika Komputasi 589|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 589. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-04-19
+590|Implementasi Manajemen Proyek TI 590|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 590. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2021-12-27
+591|Sistem Kecerdasan Buatan 591|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 591. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-02-14
+592|Pengenalan Pemrograman Web 592|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 592. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-11-23
+593|Pengembangan Sistem Operasi 593|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 593. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-08-24
+594|Desain Pemrograman 594|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 594. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-11-07
+595|Studi Pemrograman 595|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 595. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-05-21
+596|Implementasi Pengembangan Mobile 596|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 596. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-07-21
+597|Sistem Basis Data NoSQL 597|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 597. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-05-14
+598|Desain Sistem Operasi 598|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 598. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2022-09-02
+599|Panduan Algoritma 599|Algoritma|Materi pembelajaran tentang Algoritma nomor 599. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-06-02
+600|Referensi Basis Data 600|Basis Data|Materi pembelajaran tentang Basis Data nomor 600. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-12-29
+601|Implementasi Pemrograman 601|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 601. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-06-13
+602|Pengenalan Algoritma 602|Algoritma|Materi pembelajaran tentang Algoritma nomor 602. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2024-03-21
+603|Pengenalan Basis Data NoSQL 603|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 603. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-10-20
+604|Analisis Kecerdasan Buatan 604|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 604. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-04-01
+605|Tutorial Basis Data NoSQL 605|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 605. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-07-28
+606|Referensi Etika Komputasi 606|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 606. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2022-01-05
+607|Optimasi Pemrograman 607|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 607. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-11-09
+608|Desain Basis Data 608|Basis Data|Materi pembelajaran tentang Basis Data nomor 608. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2026-07-03
+609|Panduan Algoritma 609|Algoritma|Materi pembelajaran tentang Algoritma nomor 609. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-10-20
+610|Tutorial Internet of Things 610|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 610. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-08-11
+611|Evaluasi Basis Data 611|Basis Data|Materi pembelajaran tentang Basis Data nomor 611. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-11-10
+612|Sistem Cloud Computing 612|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 612. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-01-01
+613|Dasar Pengembangan Mobile 613|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 613. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-02-04
+614|Praktikum Pengembangan Mobile 614|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 614. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-01-11
+615|Evaluasi Pengembangan Mobile 615|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 615. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-09-27
+616|Pengenalan Pengembangan Mobile 616|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 616. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-07-27
+617|Studi Basis Data 617|Basis Data|Materi pembelajaran tentang Basis Data nomor 617. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-04-01
+618|Dasar Manajemen Proyek TI 618|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 618. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-09-30
+619|Materi Struktur Data 619|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 619. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-09-19
+620|Analisis Struktur Data 620|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 620. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-11-13
+621|Panduan Pengembangan Mobile 621|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 621. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2026-03-29
+622|Implementasi Basis Data NoSQL 622|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 622. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-10-18
+623|Evaluasi Basis Data 623|Basis Data|Materi pembelajaran tentang Basis Data nomor 623. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-02-09
+624|Optimasi Internet of Things 624|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 624. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-02-05
+625|Evaluasi Jaringan Komputer 625|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 625. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-11-17
+626|Studi Keamanan Siber 626|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 626. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-09-09
+627|Materi Keamanan Siber 627|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 627. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-03-17
+628|Praktikum Algoritma 628|Algoritma|Materi pembelajaran tentang Algoritma nomor 628. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2025-02-19
+629|Referensi Algoritma 629|Algoritma|Materi pembelajaran tentang Algoritma nomor 629. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-09-29
+630|Sistem Jaringan Komputer 630|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 630. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2026-06-22
+631|Praktikum Pengembangan Mobile 631|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 631. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-06-08
+632|Pengenalan Pemrograman 632|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 632. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2026-07-01
+633|Studi Sistem Operasi 633|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 633. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2025-04-21
+634|Implementasi Pengembangan Mobile 634|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 634. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2025-01-06
+635|Praktikum Basis Data NoSQL 635|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 635. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-07-12
+636|Studi Sistem Operasi 636|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 636. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-04-11
+637|Analisis Etika Komputasi 637|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 637. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-12-15
+638|Praktikum Basis Data NoSQL 638|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 638. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-07-12
+639|Sistem Jaringan Komputer 639|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 639. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-02-16
+640|Dasar Internet of Things 640|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 640. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-09-07
+641|Pengembangan Algoritma 641|Algoritma|Materi pembelajaran tentang Algoritma nomor 641. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-05-17
+642|Praktikum Basis Data NoSQL 642|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 642. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-08-09
+643|Studi Pemrograman 643|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 643. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-04-07
+644|Sistem Basis Data 644|Basis Data|Materi pembelajaran tentang Basis Data nomor 644. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-03-14
+645|Sistem Pemrograman Web 645|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 645. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-06-24
+646|Optimasi Pemrograman Web 646|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 646. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-06-09
+647|Pengembangan Internet of Things 647|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 647. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-12-07
+648|Pengembangan Basis Data NoSQL 648|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 648. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-11-13
+649|Pengembangan Algoritma 649|Algoritma|Materi pembelajaran tentang Algoritma nomor 649. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2025-02-23
+650|Desain Kecerdasan Buatan 650|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 650. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2024-05-01
+651|Implementasi Sistem Operasi 651|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 651. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-09-20
+652|Dasar Sistem Operasi 652|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 652. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-06-06
+653|Optimasi Jaringan Komputer 653|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 653. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-10-11
+654|Evaluasi Sistem Operasi 654|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 654. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-03-10
+655|Desain Etika Komputasi 655|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 655. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-08-23
+656|Implementasi Basis Data 656|Basis Data|Materi pembelajaran tentang Basis Data nomor 656. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-07-07
+657|Pengenalan Jaringan Komputer 657|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 657. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-08-08
+658|Panduan Keamanan Siber 658|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 658. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2026-04-04
+659|Referensi Etika Komputasi 659|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 659. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2025-11-07
+660|Panduan Struktur Data 660|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 660. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2025-02-10
+661|Praktikum Algoritma 661|Algoritma|Materi pembelajaran tentang Algoritma nomor 661. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-08-16
+662|Dasar Basis Data 662|Basis Data|Materi pembelajaran tentang Basis Data nomor 662. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-04-12
+663|Studi Internet of Things 663|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 663. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-01-16
+664|Panduan Basis Data 664|Basis Data|Materi pembelajaran tentang Basis Data nomor 664. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-08-30
+665|Dasar Pengembangan Mobile 665|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 665. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-11-05
+666|Pengembangan Pemrograman 666|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 666. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-10-20
+667|Analisis Basis Data NoSQL 667|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 667. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-06-07
+668|Desain Basis Data NoSQL 668|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 668. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-02-24
+669|Implementasi Jaringan Komputer 669|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 669. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-01-11
+670|Pengenalan Keamanan Siber 670|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 670. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2024-12-18
+671|Implementasi Internet of Things 671|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 671. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-01-27
+672|Referensi Basis Data NoSQL 672|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 672. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-12-16
+673|Tutorial Kecerdasan Buatan 673|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 673. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-05-03
+674|Tutorial Pengembangan Mobile 674|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 674. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-11-13
+675|Analisis Pengembangan Mobile 675|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 675. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-11-24
+676|Implementasi Pengembangan Mobile 676|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 676. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-09-25
+677|Analisis Algoritma 677|Algoritma|Materi pembelajaran tentang Algoritma nomor 677. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-05-09
+678|Pengenalan Kecerdasan Buatan 678|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 678. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-12-20
+679|Materi Pengembangan Mobile 679|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 679. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-12-05
+680|Analisis Keamanan Siber 680|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 680. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-05-28
+681|Praktikum Kecerdasan Buatan 681|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 681. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-12-18
+682|Materi Kecerdasan Buatan 682|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 682. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-02-02
+683|Pengembangan Pengembangan Mobile 683|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 683. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-01-29
+684|Tutorial Basis Data 684|Basis Data|Materi pembelajaran tentang Basis Data nomor 684. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-01-29
+685|Referensi Cloud Computing 685|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 685. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-02-29
+686|Pengembangan Cloud Computing 686|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 686. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-04-04
+687|Referensi Pemrograman 687|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 687. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-06-26
+688|Optimasi Keamanan Siber 688|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 688. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2025-08-01
+689|Praktikum Manajemen Proyek TI 689|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 689. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2026-04-07
+690|Praktikum Pemrograman 690|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 690. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-03-24
+691|Optimasi Keamanan Siber 691|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 691. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-09-13
+692|Sistem Cloud Computing 692|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 692. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-05-17
+693|Analisis Algoritma 693|Algoritma|Materi pembelajaran tentang Algoritma nomor 693. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2026-11-03
+694|Implementasi Struktur Data 694|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 694. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-07-30
+695|Analisis Struktur Data 695|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 695. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-01-29
+696|Praktikum Keamanan Siber 696|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 696. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-11-19
+697|Desain Struktur Data 697|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 697. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-12-11
+698|Tutorial Cloud Computing 698|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 698. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2026-03-23
+699|Pengenalan Jaringan Komputer 699|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 699. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2025-02-12
+700|Pengembangan Struktur Data 700|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 700. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-04-15
+701|Panduan Pengembangan Mobile 701|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 701. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2023-06-01
+702|Materi Basis Data 702|Basis Data|Materi pembelajaran tentang Basis Data nomor 702. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2024-04-14
+703|Analisis Manajemen Proyek TI 703|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 703. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-06-29
+704|Implementasi Internet of Things 704|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 704. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2023-06-23
+705|Desain Algoritma 705|Algoritma|Materi pembelajaran tentang Algoritma nomor 705. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-12-05
+706|Materi Basis Data NoSQL 706|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 706. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-12-25
+707|Pengembangan Algoritma 707|Algoritma|Materi pembelajaran tentang Algoritma nomor 707. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-05-31
+708|Dasar Algoritma 708|Algoritma|Materi pembelajaran tentang Algoritma nomor 708. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2026-03-13
+709|Panduan Kecerdasan Buatan 709|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 709. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-09-11
+710|Dasar Pemrograman Web 710|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 710. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2025-09-21
+711|Tutorial Manajemen Proyek TI 711|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 711. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-06-21
+712|Pengenalan Keamanan Siber 712|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 712. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-02-10
+713|Evaluasi Algoritma 713|Algoritma|Materi pembelajaran tentang Algoritma nomor 713. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2026-08-05
+714|Desain Jaringan Komputer 714|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 714. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2024-11-18
+715|Referensi Cloud Computing 715|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 715. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-08-13
+716|Evaluasi Internet of Things 716|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 716. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-09-20
+717|Pengembangan Cloud Computing 717|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 717. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-04-24
+718|Praktikum Algoritma 718|Algoritma|Materi pembelajaran tentang Algoritma nomor 718. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2023-07-09
+719|Praktikum Basis Data NoSQL 719|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 719. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2026-03-04
+720|Referensi Pengembangan Mobile 720|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 720. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2023-05-13
+721|Desain Internet of Things 721|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 721. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-08-26
+722|Implementasi Cloud Computing 722|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 722. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-11-12
+723|Materi Etika Komputasi 723|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 723. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-06-02
+724|Dasar Cloud Computing 724|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 724. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-06-18
+725|Analisis Basis Data 725|Basis Data|Materi pembelajaran tentang Basis Data nomor 725. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-07-28
+726|Desain Basis Data NoSQL 726|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 726. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-05-02
+727|Evaluasi Etika Komputasi 727|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 727. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2026-11-20
+728|Desain Jaringan Komputer 728|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 728. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2025-05-14
+729|Evaluasi Sistem Operasi 729|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 729. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2022-12-08
+730|Referensi Cloud Computing 730|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 730. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-10-14
+731|Praktikum Pemrograman 731|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 731. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2026-02-19
+732|Desain Struktur Data 732|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 732. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-06-12
+733|Tutorial Algoritma 733|Algoritma|Materi pembelajaran tentang Algoritma nomor 733. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-12-10
+734|Optimasi Internet of Things 734|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 734. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-04-09
+735|Optimasi Algoritma 735|Algoritma|Materi pembelajaran tentang Algoritma nomor 735. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-06-18
+736|Pengembangan Pemrograman 736|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 736. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-11-30
+737|Praktikum Basis Data NoSQL 737|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 737. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2022-01-29
+738|Evaluasi Pengembangan Mobile 738|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 738. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2023-06-05
+739|Pengenalan Basis Data NoSQL 739|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 739. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-03-12
+740|Sistem Kecerdasan Buatan 740|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 740. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2022-02-23
+741|Desain Cloud Computing 741|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 741. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-03-09
+742|Referensi Etika Komputasi 742|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 742. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-01-27
+743|Referensi Internet of Things 743|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 743. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2025-02-28
+744|Referensi Sistem Operasi 744|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 744. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-05-28
+745|Referensi Manajemen Proyek TI 745|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 745. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-08-27
+746|Implementasi Pemrograman 746|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 746. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2026-01-02
+747|Tutorial Pengembangan Mobile 747|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 747. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2026-06-18
+748|Sistem Keamanan Siber 748|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 748. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2025-01-12
+749|Dasar Kecerdasan Buatan 749|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 749. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-07-22
+750|Studi Keamanan Siber 750|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 750. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2026-12-06
+751|Studi Etika Komputasi 751|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 751. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-08-02
+752|Dasar Internet of Things 752|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 752. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-02-23
+753|Studi Pemrograman Web 753|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 753. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-08-22
+754|Analisis Struktur Data 754|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 754. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-04-15
+755|Pengenalan Pemrograman 755|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 755. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-03-06
+756|Studi Pemrograman 756|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 756. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-12-09
+757|Implementasi Algoritma 757|Algoritma|Materi pembelajaran tentang Algoritma nomor 757. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-06-19
+758|Panduan Sistem Operasi 758|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 758. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-11-10
+759|Referensi Jaringan Komputer 759|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 759. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2026-06-14
+760|Praktikum Keamanan Siber 760|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 760. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2024-03-15
+761|Analisis Pemrograman Web 761|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 761. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-10-21
+762|Pengembangan Basis Data 762|Basis Data|Materi pembelajaran tentang Basis Data nomor 762. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-01-24
+763|Pengenalan Algoritma 763|Algoritma|Materi pembelajaran tentang Algoritma nomor 763. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-05-02
+764|Evaluasi Kecerdasan Buatan 764|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 764. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2022-01-21
+765|Studi Sistem Operasi 765|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 765. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-04-24
+766|Optimasi Internet of Things 766|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 766. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-04-04
+767|Pengembangan Struktur Data 767|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 767. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2024-04-03
+768|Referensi Manajemen Proyek TI 768|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 768. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2025-10-18
+769|Pengembangan Etika Komputasi 769|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 769. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-10-13
+770|Dasar Cloud Computing 770|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 770. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-03-10
+771|Desain Internet of Things 771|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 771. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-03-09
+772|Evaluasi Keamanan Siber 772|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 772. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-09-20
+773|Desain Pemrograman 773|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 773. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-06-04
+774|Pengenalan Basis Data NoSQL 774|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 774. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-12-28
+775|Pengenalan Pemrograman Web 775|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 775. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-08-07
+776|Dasar Manajemen Proyek TI 776|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 776. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-06-04
+777|Desain Pemrograman 777|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 777. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-07-26
+778|Optimasi Manajemen Proyek TI 778|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 778. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-08-07
+779|Panduan Jaringan Komputer 779|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 779. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-10-28
+780|Praktikum Basis Data NoSQL 780|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 780. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-09-08
+781|Analisis Pemrograman Web 781|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 781. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-06-09
+782|Tutorial Struktur Data 782|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 782. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-08-02
+783|Tutorial Manajemen Proyek TI 783|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 783. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-11-30
+784|Praktikum Internet of Things 784|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 784. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2025-06-04
+785|Optimasi Basis Data NoSQL 785|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 785. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2026-08-30
+786|Evaluasi Manajemen Proyek TI 786|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 786. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2023-07-31
+787|Pengembangan Kecerdasan Buatan 787|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 787. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-03-13
+788|Sistem Manajemen Proyek TI 788|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 788. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2026-09-03
+789|Praktikum Internet of Things 789|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 789. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-02-21
+790|Praktikum Keamanan Siber 790|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 790. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-08-26
+791|Pengenalan Pengembangan Mobile 791|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 791. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-09-26
+792|Praktikum Basis Data 792|Basis Data|Materi pembelajaran tentang Basis Data nomor 792. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-02-21
+793|Optimasi Manajemen Proyek TI 793|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 793. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-11-13
+794|Materi Etika Komputasi 794|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 794. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2026-07-15
+795|Pengenalan Manajemen Proyek TI 795|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 795. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-06-27
+796|Tutorial Manajemen Proyek TI 796|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 796. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-09-17
+797|Implementasi Jaringan Komputer 797|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 797. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2025-08-05
+798|Desain Basis Data 798|Basis Data|Materi pembelajaran tentang Basis Data nomor 798. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-09-12
+799|Studi Algoritma 799|Algoritma|Materi pembelajaran tentang Algoritma nomor 799. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-05-09
+800|Evaluasi Pengembangan Mobile 800|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 800. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-02-01
+801|Panduan Sistem Operasi 801|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 801. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2023-09-22
+802|Evaluasi Internet of Things 802|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 802. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2026-03-23
+803|Studi Struktur Data 803|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 803. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-05-20
+804|Panduan Struktur Data 804|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 804. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2023-04-21
+805|Desain Algoritma 805|Algoritma|Materi pembelajaran tentang Algoritma nomor 805. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-10-31
+806|Desain Etika Komputasi 806|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 806. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2025-10-03
+807|Studi Pengembangan Mobile 807|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 807. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-04-26
+808|Praktikum Basis Data NoSQL 808|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 808. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-03-24
+809|Dasar Basis Data 809|Basis Data|Materi pembelajaran tentang Basis Data nomor 809. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-10-29
+810|Materi Kecerdasan Buatan 810|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 810. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-06-13
+811|Praktikum Struktur Data 811|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 811. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-04-18
+812|Tutorial Struktur Data 812|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 812. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-11-01
+813|Pengenalan Pemrograman 813|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 813. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-12-18
+814|Praktikum Algoritma 814|Algoritma|Materi pembelajaran tentang Algoritma nomor 814. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-10-01
+815|Pengenalan Keamanan Siber 815|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 815. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2024-04-01
+816|Pengenalan Basis Data NoSQL 816|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 816. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-05-17
+817|Panduan Pengembangan Mobile 817|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 817. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2022-01-19
+818|Sistem Cloud Computing 818|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 818. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-04-22
+819|Desain Cloud Computing 819|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 819. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-12-12
+820|Evaluasi Kecerdasan Buatan 820|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 820. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-06-05
+821|Analisis Pemrograman 821|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 821. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-09-25
+822|Sistem Sistem Operasi 822|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 822. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-04-29
+823|Materi Internet of Things 823|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 823. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-03-01
+824|Panduan Jaringan Komputer 824|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 824. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-05-15
+825|Sistem Sistem Operasi 825|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 825. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-12-01
+826|Implementasi Internet of Things 826|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 826. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-04-09
+827|Tutorial Basis Data 827|Basis Data|Materi pembelajaran tentang Basis Data nomor 827. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-07-05
+828|Pengenalan Struktur Data 828|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 828. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2021-12-25
+829|Praktikum Pemrograman Web 829|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 829. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2026-12-08
+830|Materi Basis Data NoSQL 830|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 830. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-09-28
+831|Tutorial Pengembangan Mobile 831|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 831. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2026-12-09
+832|Tutorial Cloud Computing 832|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 832. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-07-21
+833|Praktikum Internet of Things 833|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 833. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2026-05-04
+834|Implementasi Pengembangan Mobile 834|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 834. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-01-07
+835|Dasar Pengembangan Mobile 835|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 835. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-09-14
+836|Implementasi Internet of Things 836|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 836. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-03-03
+837|Referensi Algoritma 837|Algoritma|Materi pembelajaran tentang Algoritma nomor 837. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2022-09-08
+838|Optimasi Kecerdasan Buatan 838|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 838. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2023-01-23
+839|Pengenalan Pemrograman Web 839|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 839. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-11-06
+840|Referensi Cloud Computing 840|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 840. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-12-04
+841|Panduan Jaringan Komputer 841|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 841. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-03-18
+842|Studi Manajemen Proyek TI 842|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 842. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-06-04
+843|Praktikum Jaringan Komputer 843|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 843. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2026-09-01
+844|Materi Algoritma 844|Algoritma|Materi pembelajaran tentang Algoritma nomor 844. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2024-06-06
+845|Pengenalan Pengembangan Mobile 845|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 845. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-02-05
+846|Evaluasi Internet of Things 846|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 846. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-06-22
+847|Dasar Etika Komputasi 847|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 847. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2022-08-19
+848|Optimasi Pemrograman 848|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 848. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-08-06
+849|Optimasi Jaringan Komputer 849|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 849. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-04-08
+850|Sistem Pengembangan Mobile 850|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 850. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-09-25
+851|Materi Jaringan Komputer 851|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 851. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-04-20
+852|Praktikum Internet of Things 852|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 852. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2026-09-19
+853|Praktikum Pemrograman Web 853|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 853. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-11-05
+854|Sistem Cloud Computing 854|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 854. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2026-10-13
+855|Praktikum Struktur Data 855|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 855. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-09-26
+856|Sistem Jaringan Komputer 856|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 856. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2022-04-15
+857|Analisis Algoritma 857|Algoritma|Materi pembelajaran tentang Algoritma nomor 857. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2025-12-21
+858|Tutorial Pemrograman 858|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 858. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-06-17
+859|Pengenalan Sistem Operasi 859|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 859. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2026-06-18
+860|Implementasi Struktur Data 860|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 860. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-01-03
+861|Materi Algoritma 861|Algoritma|Materi pembelajaran tentang Algoritma nomor 861. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-06-20
+862|Analisis Sistem Operasi 862|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 862. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-01-30
+863|Referensi Algoritma 863|Algoritma|Materi pembelajaran tentang Algoritma nomor 863. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-06-01
+864|Tutorial Pengembangan Mobile 864|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 864. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-03-20
+865|Praktikum Etika Komputasi 865|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 865. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-04-02
+866|Materi Struktur Data 866|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 866. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-02-20
+867|Materi Sistem Operasi 867|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 867. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-01-07
+868|Optimasi Basis Data NoSQL 868|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 868. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2022-03-22
+869|Materi Manajemen Proyek TI 869|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 869. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-05-10
+870|Implementasi Pemrograman 870|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 870. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2025-06-16
+871|Analisis Kecerdasan Buatan 871|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 871. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-05-02
+872|Dasar Struktur Data 872|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 872. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2022-09-28
+873|Praktikum Algoritma 873|Algoritma|Materi pembelajaran tentang Algoritma nomor 873. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2026-12-17
+874|Analisis Kecerdasan Buatan 874|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 874. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-11-29
+875|Studi Algoritma 875|Algoritma|Materi pembelajaran tentang Algoritma nomor 875. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2024-09-29
+876|Implementasi Kecerdasan Buatan 876|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 876. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-12-16
+877|Praktikum Pengembangan Mobile 877|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 877. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2024-01-21
+878|Optimasi Algoritma 878|Algoritma|Materi pembelajaran tentang Algoritma nomor 878. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-03-21
+879|Studi Struktur Data 879|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 879. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-08-30
+880|Sistem Manajemen Proyek TI 880|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 880. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2025-12-02
+881|Optimasi Basis Data 881|Basis Data|Materi pembelajaran tentang Basis Data nomor 881. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2026-02-19
+882|Panduan Algoritma 882|Algoritma|Materi pembelajaran tentang Algoritma nomor 882. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2022-12-03
+883|Panduan Etika Komputasi 883|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 883. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-07-26
+884|Optimasi Pemrograman Web 884|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 884. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-10-22
+885|Panduan Etika Komputasi 885|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 885. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-08-20
+886|Materi Pengembangan Mobile 886|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 886. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-09-06
+887|Materi Algoritma 887|Algoritma|Materi pembelajaran tentang Algoritma nomor 887. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2022-02-27
+888|Sistem Basis Data NoSQL 888|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 888. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-09-22
+889|Dasar Jaringan Komputer 889|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 889. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2026-03-13
+890|Tutorial Struktur Data 890|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 890. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-02-02
+891|Analisis Internet of Things 891|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 891. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-04-07
+892|Tutorial Pengembangan Mobile 892|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 892. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-04-24
+893|Studi Manajemen Proyek TI 893|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 893. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2023-05-04
+894|Desain Algoritma 894|Algoritma|Materi pembelajaran tentang Algoritma nomor 894. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-10-25
+895|Panduan Pemrograman Web 895|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 895. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-11-12
+896|Desain Struktur Data 896|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 896. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-03-31
+897|Tutorial Pemrograman 897|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 897. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-11-15
+898|Studi Struktur Data 898|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 898. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-01-28
+899|Sistem Etika Komputasi 899|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 899. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2024-08-26
+900|Sistem Cloud Computing 900|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 900. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-02-06
+901|Dasar Kecerdasan Buatan 901|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 901. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-12-14
+902|Implementasi Pemrograman Web 902|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 902. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2022-10-13
+903|Praktikum Kecerdasan Buatan 903|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 903. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-03-12
+904|Implementasi Etika Komputasi 904|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 904. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-11-23
+905|Desain Etika Komputasi 905|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 905. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-02-27
+906|Tutorial Kecerdasan Buatan 906|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 906. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-03-06
+907|Dasar Kecerdasan Buatan 907|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 907. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-02-28
+908|Dasar Pemrograman Web 908|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 908. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2026-06-18
+909|Desain Keamanan Siber 909|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 909. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-04-14
+910|Evaluasi Jaringan Komputer 910|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 910. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2022-06-01
+911|Dasar Internet of Things 911|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 911. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2022-03-02
+912|Pengembangan Sistem Operasi 912|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 912. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2023-05-05
+913|Materi Pemrograman 913|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 913. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-02-02
+914|Materi Pemrograman Web 914|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 914. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-10-27
+915|Pengenalan Etika Komputasi 915|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 915. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-01-03
+916|Referensi Internet of Things 916|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 916. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2026-09-02
+917|Evaluasi Keamanan Siber 917|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 917. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-01-16
+918|Referensi Pemrograman 918|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 918. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-07-11
+919|Panduan Cloud Computing 919|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 919. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-07-10
+920|Implementasi Algoritma 920|Algoritma|Materi pembelajaran tentang Algoritma nomor 920. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-03-16
+921|Praktikum Pengembangan Mobile 921|Pengembangan Mobile|Materi pembelajaran tentang Pengembangan Mobile nomor 921. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-07-31
+922|Materi Keamanan Siber 922|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 922. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-01-24
+923|Referensi Pemrograman 923|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 923. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2024-11-25
+924|Pengembangan Jaringan Komputer 924|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 924. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2025-09-09
+925|Sistem Kecerdasan Buatan 925|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 925. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2025-03-26
+926|Dasar Basis Data 926|Basis Data|Materi pembelajaran tentang Basis Data nomor 926. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2026-04-19
+927|Tutorial Keamanan Siber 927|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 927. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-08-31
+928|Tutorial Cloud Computing 928|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 928. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-03-21
+929|Praktikum Basis Data NoSQL 929|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 929. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2023-11-18
+930|Evaluasi Basis Data NoSQL 930|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 930. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-09-17
+931|Tutorial Pemrograman 931|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 931. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2026-12-21
+932|Implementasi Sistem Operasi 932|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 932. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2023-04-10
+933|Pengenalan Kecerdasan Buatan 933|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 933. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-05-10
+934|Desain Etika Komputasi 934|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 934. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2026-11-04
+935|Studi Internet of Things 935|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 935. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-10-12
+936|Optimasi Jaringan Komputer 936|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 936. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-09-07
+937|Pengenalan Pemrograman 937|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 937. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2025-08-16
+938|Sistem Etika Komputasi 938|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 938. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-03-01
+939|Materi Jaringan Komputer 939|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 939. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2022-06-25
+940|Evaluasi Manajemen Proyek TI 940|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 940. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2026-04-28
+941|Studi Basis Data 941|Basis Data|Materi pembelajaran tentang Basis Data nomor 941. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-08-01
+942|Praktikum Manajemen Proyek TI 942|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 942. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-05-17
+943|Panduan Sistem Operasi 943|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 943. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2024-09-22
+944|Dasar Etika Komputasi 944|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 944. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-01-27
+945|Analisis Pemrograman 945|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 945. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-02-16
+946|Dasar Kecerdasan Buatan 946|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 946. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2023-02-05
+947|Praktikum Struktur Data 947|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 947. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2026-12-06
+948|Sistem Manajemen Proyek TI 948|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 948. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-06-15
+949|Tutorial Struktur Data 949|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 949. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-08-06
+950|Implementasi Internet of Things 950|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 950. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2024-11-05
+951|Sistem Kecerdasan Buatan 951|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 951. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2026-07-09
+952|Panduan Cloud Computing 952|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 952. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2022-06-30
+953|Praktikum Jaringan Komputer 953|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 953. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2024-12-11
+954|Implementasi Manajemen Proyek TI 954|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 954. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2023-09-14
+955|Praktikum Cloud Computing 955|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 955. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2026-05-24
+956|Panduan Manajemen Proyek TI 956|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 956. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2024-01-16
+957|Implementasi Basis Data 957|Basis Data|Materi pembelajaran tentang Basis Data nomor 957. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2025-09-02
+958|Materi Etika Komputasi 958|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 958. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2022-02-12
+959|Optimasi Manajemen Proyek TI 959|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 959. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2024-03-22
+960|Sistem Manajemen Proyek TI 960|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 960. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-12-17
+961|Optimasi Internet of Things 961|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 961. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2024-12-14
+962|Desain Keamanan Siber 962|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 962. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-04-04
+963|Referensi Algoritma 963|Algoritma|Materi pembelajaran tentang Algoritma nomor 963. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2025-02-18
+964|Praktikum Jaringan Komputer 964|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 964. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-01-11
+965|Pengembangan Basis Data NoSQL 965|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 965. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2025-09-20
+966|Studi Internet of Things 966|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 966. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2026-09-21
+967|Referensi Cloud Computing 967|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 967. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2023-12-28
+968|Dasar Struktur Data 968|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 968. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2025-11-26
+969|Praktikum Basis Data NoSQL 969|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 969. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-04-22
+970|Pengenalan Pemrograman 970|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 970. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2022-11-13
+971|Referensi Basis Data NoSQL 971|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 971. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-12-07
+972|Analisis Struktur Data 972|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 972. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-09-29
+973|Materi Algoritma 973|Algoritma|Materi pembelajaran tentang Algoritma nomor 973. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Buku Teori|2024-01-05
+974|Studi Manajemen Proyek TI 974|Manajemen Proyek TI|Materi pembelajaran tentang Manajemen Proyek TI nomor 974. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-03-24
+975|Implementasi Sistem Operasi 975|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 975. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Repository Digital|2023-03-22
+976|Analisis Pemrograman 976|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 976. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2022-09-07
+977|Pengenalan Basis Data NoSQL 977|Basis Data NoSQL|Materi pembelajaran tentang Basis Data NoSQL nomor 977. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2025-10-01
+978|Panduan Internet of Things 978|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 978. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2023-02-07
+979|Studi Sistem Operasi 979|Sistem Operasi|Materi pembelajaran tentang Sistem Operasi nomor 979. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Artikel Blog Tekno|2026-12-04
+980|Optimasi Pemrograman 980|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 980. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2023-04-05
+981|Sistem Pemrograman 981|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 981. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2025-10-26
+982|Evaluasi Keamanan Siber 982|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 982. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2022-03-03
+983|Desain Etika Komputasi 983|Etika Komputasi|Materi pembelajaran tentang Etika Komputasi nomor 983. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2024-08-03
+984|Materi Algoritma 984|Algoritma|Materi pembelajaran tentang Algoritma nomor 984. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2024-05-17
+985|Praktikum Algoritma 985|Algoritma|Materi pembelajaran tentang Algoritma nomor 985. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Referensi Kampus|2026-07-16
+986|Tutorial Pemrograman 986|Pemrograman|Materi pembelajaran tentang Pemrograman nomor 986. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-03-13
+987|Praktikum Keamanan Siber 987|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 987. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2026-10-24
+988|Pengembangan Cloud Computing 988|Cloud Computing|Materi pembelajaran tentang Cloud Computing nomor 988. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Dokumentasi Resmi|2025-03-12
+989|Dasar Basis Data 989|Basis Data|Materi pembelajaran tentang Basis Data nomor 989. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2023-03-17
+990|Praktikum Struktur Data 990|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 990. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-06-19
+991|Sistem Struktur Data 991|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 991. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-08-04
+992|Analisis Keamanan Siber 992|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 992. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2022-09-15
+993|Referensi Keamanan Siber 993|Keamanan Siber|Materi pembelajaran tentang Keamanan Siber nomor 993. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|E-Jurnal Universitas|2023-01-23
+994|Evaluasi Internet of Things 994|Internet of Things|Materi pembelajaran tentang Internet of Things nomor 994. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Jurnal Internasional|2023-03-16
+995|Materi Struktur Data 995|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 995. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Tutorial Online|2022-08-26
+996|Studi Kecerdasan Buatan 996|Kecerdasan Buatan|Materi pembelajaran tentang Kecerdasan Buatan nomor 996. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Sumber Terpercaya|2025-05-01
+997|Pengenalan Algoritma 997|Algoritma|Materi pembelajaran tentang Algoritma nomor 997. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2024-03-29
+998|Optimasi Jaringan Komputer 998|Jaringan Komputer|Materi pembelajaran tentang Jaringan Komputer nomor 998. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Skripsi Magister|2023-09-05
+999|Pengenalan Struktur Data 999|Struktur Data|Materi pembelajaran tentang Struktur Data nomor 999. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Arsip Kampus|2026-05-03
+1000|Pengenalan Pemrograman Web 1000|Pemrograman Web|Materi pembelajaran tentang Pemrograman Web nomor 1000. Berisi penjelasan lengkap, contoh kasus, dan latihan untuk mahasiswa.|Laporan Penelitian|2025-11-15
